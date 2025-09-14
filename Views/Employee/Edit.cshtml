@@ -1,0 +1,50 @@
+@model EmployeeMVC.Models.Employee
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<h2>Edit Employee</h2>
+
+<form asp-action="Edit" onsubmit="return confirm('Are you sure you want to save changes?');">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+    <div>
+        <label asp-for="MiddleName"></label>
+        <input asp-for="MiddleName" class="form-control" />
+    </div>
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+    <div>
+        <label asp-for="Age"></label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+    <div>
+        <label asp-for="Mobile"></label>
+        <input asp-for="Mobile" class="form-control" maxlength="10" />
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div>
+        <label asp-for="Country"></label>
+        <select asp-for="Country" asp-items="@(new SelectList(ViewBag.Countries))" class="form-control"></select>
+    </div>
+    <div>
+        <label asp-for="State"></label>
+        <select asp-for="State" asp-items="@(new SelectList(ViewBag.States))" class="form-control"></select>
+    </div>
+    <div>
+        <label asp-for="City"></label>
+        <select asp-for="City" asp-items="@(new SelectList(ViewBag.Cities))" class="form-control"></select>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

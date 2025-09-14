@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4 welcome-text">Welcome</h1>
+    @* <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p> *@
+</div>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container text-center mt-5">
+    <div class="jumbotron bg-light p-5 rounded shadow">
+        <h1 class="display-4 fw-bold text-primary">Manage People, Empower Growth 🚀</h1>
+        <p class="lead mt-3">
+            Smart Employee Management for a Smarter Workplace.
+        </p>
+        <hr class="my-4" />
+        <p>Keep track of your employees, simplify operations, and grow your business with ease.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Employee" asp-action="Index">Get Started</a>
+    </div>
+</div>
+<style>
+    .welcome-text {
+        margin-top: 100px;
+        color: rgb(47, 47, 225); /* Text color */
+        text-decoration: underline; /* Underline */
+        text-shadow: 2px 2px 5px rgb(109, 109, 233); /* Shadow effect */
+        font-weight: bold; /* Bold text */
+        letter-spacing: 2px; /* Space between letters */
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    /* Hover effect */
+    .welcome-text:hover {
+        color: #ff6600; /* Change color on hover */
+        transform: scale(1.1); /* Slight zoom */
+        text-shadow: 3px 3px 10px black;
+    }
+</style>
