@@ -1,0 +1,43 @@
+@model IEnumerable<EmployeeMVC.Models.Employee>
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<h2>Employee List</h2>
+
+<a asp-action="Create" class="btn btn-success">Add New Employee</a>
+<br /><br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var emp in Model)
+    {
+        <tr>
+            <td>@emp.FirstName @emp.LastName</td>
+            <td>@emp.Age</td>
+            <td>@emp.Mobile</td>
+            <td>@emp.Email</td>
+            <td>@emp.State</td>
+            <td>@emp.City</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-warning btn-sm">Edit</a>
+                <form asp-action="Delete" asp-route-id="@emp.Id" method="post" style="display:inline;">
+                     <button type="submit" class="btn btn-danger btn-sm"
+                     onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
